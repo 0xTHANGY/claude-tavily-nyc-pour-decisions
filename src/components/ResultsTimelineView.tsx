@@ -43,8 +43,7 @@ function navigate(event: KeyboardEvent<HTMLElement>, selector: string, keys: str
   if (select) target?.click()
 }
 
-function Timeline({ plan, steps, filter, onFilter, selected, onSelect, tempLabel }: {
-  plan: LiquorLicensePlan
+function Timeline({ steps, filter, onFilter, selected, onSelect, tempLabel }: {
   steps: TimelineStep[]
   filter: BodyFilter
   onFilter: (body: BodyFilter) => void
@@ -53,42 +52,24 @@ function Timeline({ plan, steps, filter, onFilter, selected, onSelect, tempLabel
   tempLabel: string
 }) {
   const visible = steps.filter(step => filter === 'All' || step.body === filter)
-  const permanent = plan.permanentMilestone
-  const totalWeeks = steps.reduce((max, step) => Math.max(max, step.endWeek, step.fastTrack?.endWeek ?? 0), permanent?.week ?? 1)
-  const interval = Math.max(1, Math.ceil(totalWeeks / 7))
-  const ticks = Array.from({ length: Math.ceil(totalWeeks / interval) }, (_, index) => 1 + index * interval)
-  if (ticks.at(-1) !== totalWeeks) ticks.push(totalWeeks)
-  const position = (week: number) => `${(week - 0.5) / totalWeeks * 100}%`
+  const totalWeeks = steps.reduce((max, step) => Math.max(max, step.endWeek, step.fastTrack?.endWeek ?? 0), 1)
 
   return (
-    <section className="panel timeline" aria-label="Application timeline">
-      <div className="timeline-head">
-        <div className="filters" role="radiogroup" aria-label="Agency filters"
-          onKeyDown={event => navigate(event, '[role=radio]', ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'], true)}>
-          {filters.map(body => <button key={body} type="button" role="radio" aria-checked={filter === body}
-            tabIndex={filter === body ? 0 : -1} onClick={() => onFilter(body)}>{body}</button>)}
-        </div>
-        <div className="legend" role="group" aria-label="Timeline legend">
-          <span><i className="sequential" /> Sequential</span>
-          <span><i className="parallel" /> Parallel</span>
-          {steps.some(step => step.track === 'gate') && <span><i className="gate" /> Notice gate</span>}
-          {tempLabel && <span><i className="temporary" /> Fast-track</span>}
-        </div>
+    <section className="timeline" aria-label="Application timeline">
+      <div className="filters" role="radiogroup" aria-label="Agency filters"
+        onKeyDown={event => navigate(event, '[role=radio]', ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'], true)}>
+        {filters.map(body => <button key={body} type="button" role="radio" aria-checked={filter === body}
+          tabIndex={filter === body ? 0 : -1} onClick={() => onFilter(body)}>{body}</button>)}
       </div>
-      <div className="chart-scroll" role="region" aria-label="Week-by-week timeline" tabIndex={0}
+      <div className="chart-scroll"
         onKeyDown={event => navigate(event, '.chart-row', ['ArrowUp', 'ArrowDown'])}>
         <div className="chart" style={{ '--weeks': totalWeeks } as CSSProperties}>
-          <div className="chart-axis">
-            <span>Step</span>
-            <div className="axis">{ticks.map(week => <span key={week} style={{ left: position(week) }}>Wk {week}</span>)}</div>
-            <span>Duration</span>
-          </div>
           {visible.map(step => {
             const temporary = isTemporary(step)
             const start = step.fastTrack?.startWeek ?? step.startWeek
             const end = step.fastTrack?.endWeek ?? step.endWeek
             const gate = step.isMandatoryGate && noticeGate.test(`${step.title} ${step.turnaroundLabel}`)
-            const duration = temporary ? tempLabel : gate ? '30-day CB notice' : /\bnot stated\b/i.test(step.turnaroundLabel)
+            const duration = temporary ? tempLabel : gate ? '30-day CB gate' : /\bnot stated\b/i.test(step.turnaroundLabel)
               ? '—' : `${end - start + 1} wk`
             return <button type="button" className="chart-row" key={step.id} aria-pressed={selected === step.id}
               aria-label={`Step ${step.number}: ${step.title}. ${step.agency || step.body}. Weeks ${start}–${end}. ${step.turnaroundLabel}`}
@@ -100,10 +81,6 @@ function Timeline({ plan, steps, filter, onFilter, selected, onSelect, tempLabel
             </button>
           })}
           {!visible.length && <p className="empty">No steps for this agency.</p>}
-          {permanent && filter === 'All' && <div className="chart-milestone">
-            <span>{permanent.label}</span>
-            <span className="milestone-track"><i style={{ left: position(permanent.week) }} /></span>
-          </div>}
         </div>
       </div>
     </section>
@@ -112,12 +89,13 @@ function Timeline({ plan, steps, filter, onFilter, selected, onSelect, tempLabel
 
 function StepDetail({ step, onSelect, selected }: { step: TimelineStep; onSelect?: () => void; selected?: boolean }) {
   return <section className={onSelect ? 'step-card' : 'inspector'} aria-label={onSelect ? undefined : 'Selected step details'} aria-live={onSelect ? undefined : 'polite'}>
-    <div className="detail-heading">
-      {onSelect && <button type="button" className="step-number" aria-label={`Highlight step ${step.number} on timeline`}
-        aria-pressed={selected} onClick={onSelect}>{digits(step.number)}</button>}
-      <div><h2>{step.title}</h2><p>{step.agency || step.body}</p></div>
-    </div>
+    {onSelect && <div className="detail-heading">
+      <button type="button" className="step-number" aria-label={`Highlight step ${step.number} on timeline`}
+        aria-pressed={selected} onClick={onSelect}>{digits(step.number)}</button>
+      <h2>{step.title}</h2>
+    </div>}
     <dl className="step-details">
+      <div><dt>Agency</dt><dd>{step.agency || step.body}</dd></div>
       <div><dt>Form</dt><dd><OfficialLink url={step.formToFillOut.url}>{step.formToFillOut.label || '—'}</OfficialLink></dd></div>
       <div><dt>Submit to</dt><dd><OfficialLink url={step.whereToSubmit.url}>{step.whereToSubmit.name || '—'}</OfficialLink>
         {step.whereToSubmit.detail && <p>{step.whereToSubmit.detail}</p>}</dd></div>
@@ -125,10 +103,6 @@ function StepDetail({ step, onSelect, selected }: { step: TimelineStep; onSelect
       <div><dt>Source</dt><dd>{step.sources.length ? step.sources.map((source, index) =>
         <p key={index}><OfficialLink url={source.url}>{source.publisher || source.title}</OfficialLink></p>) : '—'}</dd></div>
     </dl>
-    {onSelect && step.description && <p className="step-description">{step.description}</p>}
-    {onSelect && !!step.requiredDocuments.length && <ul className="documents" aria-label="Required documents">
-      {step.requiredDocuments.map((doc, index) => <li key={index}>{doc}</li>)}
-    </ul>}
   </section>
 }
 
@@ -193,14 +167,11 @@ export function ResultsTimelineView({ plan, onUpdatePlan }: Props) {
   const location = intake.location.split(',')[0].trim()
   const licenseCode = [intake.licenseType, activePlan.summary ?? '', ...steps.map(step => step.title)]
     .map(value => value.match(/\b(?:OP|RW|TW|HL|RL|TL|ST|EB|AX|DX)\s*[- ]?\s*\d{2,4}\b/i)?.[0]).find(Boolean)
-  const agencies = new Set(steps.map(step => step.body)).size
   const summary = [
     /unspecified/i.test(location) ? '' : location,
     licenseCode?.toUpperCase().replace(/[-\s]+/g, '').replace(/^(\D+)/, '$1 ') ??
       (/unspecified/i.test(intake.licenseType) ? '' : intake.licenseType),
-    `${steps.length} ${steps.length === 1 ? 'step' : 'steps'}`,
-    `${agencies} ${agencies === 1 ? 'agency' : 'agencies'}`,
-    tempLabel,
+    'Liquor license timeline',
   ].filter(Boolean).join(' · ')
 
   function closeDialog() {
@@ -225,7 +196,7 @@ export function ResultsTimelineView({ plan, onUpdatePlan }: Props) {
       {!!activePlan.warnings?.length && <ul className="warnings" role="alert" aria-label="Plan warnings">
         {activePlan.warnings.map((warning, index) => <li key={index}>{warning}</li>)}
       </ul>}
-      <Timeline plan={activePlan} steps={steps} filter={filter} onFilter={setFilter}
+      <Timeline steps={steps} filter={filter} onFilter={setFilter}
         selected={selected?.id} onSelect={select} tempLabel={tempLabel} />
       {selected && <StepDetail step={selected} />}
       <button className="button list-toggle" type="button" aria-expanded={expanded} aria-controls="all-steps"
