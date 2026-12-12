@@ -2,9 +2,9 @@
 
 Your liquor license steps, in order, with the right forms.
 
-The app opens with Hide's 11-step Park Slope restaurant plan. Use **Paste Agent JSON** to preview another plan or **Load Sample** to restore the Park Slope example. The editor accepts [Hide's native schema and the legacy normalized format](SCHEMA.md).
+The app opens with Hide's 11-step Park Slope restaurant plan. Use **Paste JSON** to preview another plan or **Load Sample** to restore the Park Slope example. The editor accepts [Hide's native schema and the legacy normalized format](SCHEMA.md).
 
-The timeline and checklist share selection. Use the governing-body filters to emphasize matching steps. Tab into the timeline, use the arrow keys to move between bars, and press Enter or Space to select a step. On smaller screens, scroll the timeline horizontally to see later weeks.
+The timeline opens on the temporary permit when available. Use the agency filters to limit the visible steps, and use **Show all steps** to expand the details list. Tab into the timeline, use the arrow keys to move between rows, and press Enter or Space to select a step. On smaller screens, scroll the timeline horizontally to see later weeks.
 
 ## Local development and verification
 

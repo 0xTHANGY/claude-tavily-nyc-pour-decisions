@@ -22,7 +22,7 @@ Return one JSON object using the shape in the [11-step Park Slope sample](src/da
 | `turnaround` | Nonempty string | Original free-text turnaround, including `"not stated"` when unknown |
 | `source_url` | Absolute HTTP or HTTPS URL | Citation for the step. The card displays its hostname. |
 
-Use official HTTPS links when available. **Paste Agent JSON** accepts the raw object, a Markdown code fence, or an object surrounded by prose. **Load Sample** fills the editor with the native Park Slope plan. **Apply Plan** validates and loads the input.
+Use official HTTPS links when available. **Paste JSON** accepts the raw object, a Markdown code fence, or an object surrounded by prose. **Load Sample** fills the editor with the native Park Slope plan. **Apply Plan** validates and loads the input.
 
 ## Timeline normalization
 
@@ -35,4 +35,4 @@ Use official HTTPS links when available. **Paste Agent JSON** accepts the raw ob
 
 ## Legacy normalized input
 
-`ResultsTimelineView` and **Paste Agent JSON** also accept the existing [`LiquorLicensePlan` type](src/types/plan.ts). Supply `intake`, `metrics`, and a nonempty `steps` array with unique step IDs and numbers. Optional plan fields are `permanentMilestone`, `summary`, and `warnings`. Each step supplies its exact governing body, inclusive week bounds, track, form and submission details, required documents, and citations. An optional `fastTrack` segment stays within its parent step's week range. The optional `onUpdatePlan` callback receives the normalized plan.
+`ResultsTimelineView` and **Paste JSON** also accept the existing [`LiquorLicensePlan` type](src/types/plan.ts). Supply `intake`, `metrics`, and a nonempty `steps` array with unique step IDs and numbers. Optional plan fields are `permanentMilestone`, `summary`, and `warnings`. Each step supplies its exact governing body, inclusive week bounds, track, form and submission details, required documents, and citations. An optional `fastTrack` segment stays within its parent step's week range. The optional `onUpdatePlan` callback receives the normalized plan.
