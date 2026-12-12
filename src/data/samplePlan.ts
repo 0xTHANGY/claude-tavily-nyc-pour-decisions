@@ -1,5 +1,4 @@
-import type { LiquorLicensePlan } from "../types/plan"
-import { parsePlan } from './validatePlan'
+import type { AgentPlan } from '../types/plan'
 import data from './samplePlan.json'
 
-export const samplePlan: LiquorLicensePlan = parsePlan(data)
+export const samplePlan = data as AgentPlan

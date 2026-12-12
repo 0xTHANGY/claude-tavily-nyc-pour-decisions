@@ -1,18 +1,38 @@
-# Pour Decisions agent JSON handoff
+# Pour Decisions plan schema
 
-Copy [samplePlan.json](src/data/samplePlan.json), fill in the researched plan, and return one JSON object. Use official HTTPS URLs for forms, submission instructions, and citations. Paste the JSON into **Paste Agent JSON** and select **Apply Plan** to validate and preview it.
+## Hide agent output
 
-| Field | Shape |
-| --- | --- |
-| `intake` | Strings `location`, `businessType`, `licenseType`, `applicationType`, `targetOpening`, `startMonth` |
-| `metrics` | Display string `totalTimeline` and optional `fastTrackTimeline`. The view counts steps and linked form resources. |
-| `steps` | Nonempty array of step objects with unique string `id` and unique positive integer `number`. Display order follows `number`. |
-| `permanentMilestone` | Optional object with positive integer `week` and display string `label`. |
+Return one JSON object using the shape in the [11-step Park Slope sample](src/data/samplePlan.json).
 
-Each step needs `title`, `body`, `turnaroundLabel`, `description`, `startWeek`, `endWeek`, `track`, `isMandatoryGate`, `formToFillOut: {label, url}`, `whereToSubmit: {name, detail, url}`, `requiredDocuments: string[]`, and `sources: {title, url, publisher, retrievedVia}[]`. Use `"Tavily"` for the agent citation field. The bundled demo uses that field and the requested attribution as sample display data, with links checked against official agency pages. `shortTitle` optionally supplies a compact chart label.
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `type` | Literal `"plan"` | Identifies the native agent format |
+| `summary` | Nonempty string | Reader-facing plan summary. Include location, license, target date, and today's date where available. |
+| `steps` | Nonempty array of step objects | Application steps |
+| `warnings` | String array | Notices displayed above the timeline. Use `[]` when there are none. |
 
-Set `body` to the exact governing body label: `State · NYS SLA`, `Community Board`, or `City · NYC`. The state and city labels use the middle dot character (U+00B7).
+| Step field | Type | Meaning |
+| --- | --- | --- |
+| `order` | Unique positive integer | Position in the plan |
+| `title` | Nonempty string | Action the applicant needs to take |
+| `agency` | Nonempty string | Official agency or board name |
+| `form_name` | Nonempty string | Name of the form or a description of the step when no form is required |
+| `form_url` | String | Absolute HTTP or HTTPS form URL, or `""` when no online form exists |
+| `submit_to` | Nonempty string | Where and how to submit |
+| `turnaround` | Nonempty string | Original free-text turnaround, including `"not stated"` when unknown |
+| `source_url` | Absolute HTTP or HTTPS URL | Citation for the step. The card displays its hostname. |
 
-Weeks are one-based, inclusive planning slots relative to `intake.startMonth`. A bar from week 6 through 8 occupies three slots. Durations and total estimates can span ranges or uncertainty beyond the chart. Use calendar dates to calculate statutory waits, including the full 30-day notice period. The chart horizon is the latest step or permanent milestone.
+Use official HTTPS links when available. **Paste Agent JSON** accepts the raw object, a Markdown code fence, or an object surrounded by prose. **Load Sample** fills the editor with the native Park Slope plan. **Apply Plan** validates and loads the input.
 
-Use `sequential` for the main path, `parallel` for work that can overlap, and `gate` for a prerequisite or waiting period. Set `isMandatoryGate` to `true` for a mandatory gate. Optional `fastTrack: {startWeek, endWeek, label, milestoneLabel}` overlays a segment within its parent step. The demo assumes temporary permit eligibility, issuance, and applicable premises approvals. Its opening and review windows are illustrative estimates.
+## Timeline normalization
+
+- Steps sort by `order`. Agency keywords determine the badge. Community board and CB names map to `Community Board`. SLA, Liquor Authority, State, Department of State, NYS, and IRS map to `State · NYS SLA`. NYC, DOB, Buildings, DOHMH, Health, FDNY, DCWP, and City map to `City · NYC`. Ambiguous agency text falls back to the title and then the state badge.
+- Week slots are one-based and inclusive. Week ranges use the upper bound. Calendar days round up by seven and business days round up by five. Unknown timing uses one week. The native chart adapts to the latest included week, capped at week 28. Cards and the inspector retain the original turnaround text.
+- A 30-day community board notice spans five calendar-week slots. Questionnaire and committee work overlaps its end. The chart allows filing to overlap the notice period and depicts the notice as a gate on agency action. The sample summary describes the conflicting source guidance.
+- Setup and certificate of occupancy checks before filing run in order. The main SLA application starts the review window. Its permanent milestone is estimated from filing and capped by the chart horizon. The headline estimate retains the original filing-relative range.
+- Temporary retail permit work starts around filing and shows a four-week overlay and opening milestone. City permits, publication and deficiency responses can overlap the review window. Final issuance ends at the permanent milestone.
+- The intake strip extracts location, license, and dates from the summary when recognized. Dates such as `4/1/2027` display as `Apr 2027`. The start month defaults to `Dec 2026`. Form metrics count linked forms and named forms separately. Labels beginning with “No form” are excluded from the named form count.
+
+## Legacy normalized input
+
+`ResultsTimelineView` and **Paste Agent JSON** also accept the existing [`LiquorLicensePlan` type](src/types/plan.ts). Supply `intake`, `metrics`, and a nonempty `steps` array with unique step IDs and numbers. Optional plan fields are `permanentMilestone`, `summary`, and `warnings`. Each step supplies its exact governing body, inclusive week bounds, track, form and submission details, required documents, and citations. An optional `fastTrack` segment stays within its parent step's week range. The optional `onUpdatePlan` callback receives the normalized plan.

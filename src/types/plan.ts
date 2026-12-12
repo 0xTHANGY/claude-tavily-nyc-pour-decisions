@@ -19,6 +19,7 @@ export interface FastTrack {
   milestoneLabel: string
 }
 export interface TimelineStep {
+  agency?: string
   id: string
   number: number
   title: string
@@ -42,8 +43,28 @@ export interface PlanMetrics {
 }
 export interface PlanMilestone { week: number; label: string }
 export interface LiquorLicensePlan {
+  summary?: string
+  warnings?: string[]
   intake: IntakeProfile
   metrics: PlanMetrics
   steps: TimelineStep[]
   permanentMilestone?: PlanMilestone
+}
+
+export interface AgentPlanStep {
+  order: number
+  title: string
+  agency: string
+  form_name: string
+  form_url: string
+  submit_to: string
+  turnaround: string
+  source_url: string
+}
+
+export interface AgentPlan {
+  type: 'plan'
+  summary: string
+  steps: AgentPlanStep[]
+  warnings: string[]
 }
