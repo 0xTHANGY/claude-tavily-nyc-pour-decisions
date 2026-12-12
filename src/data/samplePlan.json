@@ -1,0 +1,260 @@
+{
+  "intake": {
+    "location": "Manhattan (East Village)",
+    "businessType": "Restaurant",
+    "licenseType": "Full Liquor (OP)",
+    "applicationType": "New License",
+    "targetOpening": "Jun 2027",
+    "startMonth": "Dec 2026"
+  },
+  "metrics": {
+    "totalTimeline": "24–28 wks",
+    "fastTrackTimeline": "6–8 wks"
+  },
+  "permanentMilestone": {
+    "week": 26,
+    "label": "Permanent OP ~Wk 26"
+  },
+  "steps": [
+    {
+      "id": "entity",
+      "number": 1,
+      "title": "Business Entity, EIN & Lease Readiness",
+      "shortTitle": "Entity, EIN & lease",
+      "turnaroundLabel": "1–2 wks",
+      "startWeek": 1,
+      "endWeek": 2,
+      "track": "sequential",
+      "isMandatoryGate": false,
+      "description": "Form the operating entity, obtain an EIN, and document your right to use the restaurant premises.",
+      "formToFillOut": {
+        "label": "Articles of Organization (LLC)",
+        "url": "https://dos.ny.gov/articles-organization-domestic-limited-liability-company-0"
+      },
+      "whereToSubmit": {
+        "name": "NYS Department of State & IRS",
+        "detail": "File entity paperwork with NYS DOS, then request an EIN from the IRS.",
+        "url": "https://dos.ny.gov/articles-organization-domestic-limited-liability-company-0"
+      },
+      "requiredDocuments": [
+        "Entity filing receipt",
+        "IRS EIN confirmation",
+        "Signed lease or other proof of premises control"
+      ],
+      "sources": [
+        {
+          "title": "LLC formation",
+          "url": "https://dos.ny.gov/articles-organization-domestic-limited-liability-company-0",
+          "publisher": "NYS DOS",
+          "retrievedVia": "Tavily"
+        },
+        {
+          "title": "EIN application",
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+          "publisher": "IRS",
+          "retrievedVia": "Tavily"
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "number": 2,
+      "title": "30-Day Municipal / Community Board Advance Notice",
+      "shortTitle": "Community board notice",
+      "turnaroundLabel": "Mandatory 30-day wait",
+      "startWeek": 2,
+      "endWeek": 6,
+      "track": "gate",
+      "isMandatoryGate": true,
+      "description": "Notify Manhattan Community Board 3 at least 30 calendar days before filing. Identify both applications if you are also seeking a temporary permit.",
+      "formToFillOut": {
+        "label": "Standardized 30-Day Notice",
+        "url": "https://sla.ny.gov/standardized-notice-form"
+      },
+      "whereToSubmit": {
+        "name": "Manhattan Community Board 3",
+        "detail": "Follow CB3 delivery instructions and retain proof for the SLA filing.",
+        "url": "https://www.nyc.gov/site/manhattancb3/applications-guidelines/sla-committee-guidelines-and-forms.page"
+      },
+      "requiredDocuments": [
+        "Completed, signed notice",
+        "Proof of delivery",
+        "Business and premises details"
+      ],
+      "sources": [
+        {
+          "title": "Standardized notice",
+          "url": "https://sla.ny.gov/standardized-notice-form",
+          "publisher": "NYS SLA",
+          "retrievedVia": "Tavily"
+        },
+        {
+          "title": "Committee guidelines",
+          "url": "https://www.nyc.gov/site/manhattancb3/applications-guidelines/sla-committee-guidelines-and-forms.page",
+          "publisher": "Manhattan CB3",
+          "retrievedVia": "Tavily"
+        }
+      ]
+    },
+    {
+      "id": "hearing",
+      "number": 3,
+      "title": "Community Board SLA Licensing Committee Hearing",
+      "shortTitle": "CB3 licensing hearing",
+      "turnaroundLabel": "3–4 wks",
+      "startWeek": 4,
+      "endWeek": 7,
+      "track": "parallel",
+      "isMandatoryGate": false,
+      "description": "Submit the CB3 questionnaire and prepare for committee review while the advance-notice period is underway. Confirm the board calendar and filing deadlines.",
+      "formToFillOut": {
+        "label": "CB3 Liquor License Questionnaire",
+        "url": "https://www.nyc.gov/site/manhattancb3/applications-guidelines/sla-committee-guidelines-and-forms.page"
+      },
+      "whereToSubmit": {
+        "name": "CB3 SLA & DCA Licensing Committee",
+        "detail": "Follow CB3 instructions for submitting the questionnaire and appearing before the committee.",
+        "url": "https://www.nyc.gov/site/manhattancb3/applications-guidelines/sla-committee-guidelines-and-forms.page"
+      },
+      "requiredDocuments": [
+        "Questionnaire package",
+        "Menu, floor plan and proposed hours",
+        "Posting evidence if required"
+      ],
+      "sources": [
+        {
+          "title": "Committee guidelines and forms",
+          "url": "https://www.nyc.gov/site/manhattancb3/applications-guidelines/sla-committee-guidelines-and-forms.page",
+          "publisher": "Manhattan CB3",
+          "retrievedVia": "Tavily"
+        }
+      ]
+    },
+    {
+      "id": "application",
+      "number": 4,
+      "title": "NYS SLA Online Application & Temporary Retail Permit",
+      "shortTitle": "SLA application & review",
+      "turnaroundLabel": "Temp 2–4 wks · OP review 22–26 wks",
+      "startWeek": 6,
+      "endWeek": 26,
+      "track": "sequential",
+      "isMandatoryGate": false,
+      "description": "Prepare the on-premises application online and follow SLA filing instructions. Request a temporary permit if eligible. Post the application notice when required and arrange newspaper publication.",
+      "formToFillOut": {
+        "label": "On-Premises Application Wizard",
+        "url": "https://sla.ny.gov/forms-quick-find/"
+      },
+      "whereToSubmit": {
+        "name": "New York State Liquor Authority",
+        "detail": "Prepare forms via New York Business Express and mail the completed application as directed by SLA.",
+        "url": "https://sla.ny.gov/what-you-need-know-become-licensed-retailer"
+      },
+      "requiredDocuments": [
+        "Signed license and permit applications",
+        "Premises diagram and ownership disclosures",
+        "30-day notice and proof of delivery"
+      ],
+      "sources": [
+        {
+          "title": "Application forms",
+          "url": "https://sla.ny.gov/forms-quick-find/",
+          "publisher": "NYS SLA",
+          "retrievedVia": "Tavily"
+        },
+        {
+          "title": "Temporary permit eligibility",
+          "url": "https://sla.ny.gov/node/13981",
+          "publisher": "NYS SLA",
+          "retrievedVia": "Tavily"
+        }
+      ],
+      "fastTrack": {
+        "startWeek": 6,
+        "endWeek": 8,
+        "label": "Temp permit",
+        "milestoneLabel": "Fast-Track open ~Wk 6–8"
+      }
+    },
+    {
+      "id": "clearances",
+      "number": 5,
+      "title": "NYC DOB Certificate of Occupancy & DOHMH/FDNY Clearances",
+      "shortTitle": "NYC premises clearances",
+      "turnaroundLabel": "2–6 wks",
+      "startWeek": 6,
+      "endWeek": 12,
+      "track": "parallel",
+      "isMandatoryGate": false,
+      "description": "Confirm the premises can legally operate as a restaurant. Coordinate applicable health and fire approvals while SLA review continues.",
+      "formToFillOut": {
+        "label": "Certificate of Occupancy request guidance",
+        "url": "https://www.nyc.gov/site/buildings/property-or-business-owner/certificate-of-occupancy.page"
+      },
+      "whereToSubmit": {
+        "name": "NYC DOB, DOHMH & FDNY",
+        "detail": "Use DOB NOW where a CO request is needed, and confirm health and fire filings with the respective agencies.",
+        "url": "https://www.nyc.gov/site/buildings/property-or-business-owner/certificate-of-occupancy.page"
+      },
+      "requiredDocuments": [
+        "Existing CO or proof of lawful use",
+        "Food service permit materials",
+        "Applicable fire and equipment approvals"
+      ],
+      "sources": [
+        {
+          "title": "Certificate of Occupancy",
+          "url": "https://www.nyc.gov/site/buildings/property-or-business-owner/certificate-of-occupancy.page",
+          "publisher": "NYC DOB",
+          "retrievedVia": "Tavily"
+        },
+        {
+          "title": "Food service agency",
+          "url": "https://www.nyc.gov/site/doh/index.page",
+          "publisher": "NYC Health",
+          "retrievedVia": "Tavily"
+        },
+        {
+          "title": "Fire safety agency",
+          "url": "https://www.nyc.gov/site/fdny/index.page",
+          "publisher": "FDNY",
+          "retrievedVia": "Tavily"
+        }
+      ]
+    },
+    {
+      "id": "issuance",
+      "number": 6,
+      "title": "Final NYS SLA Issuance & Premises Posting",
+      "shortTitle": "Final issuance & posting",
+      "turnaroundLabel": "24–28 wks total · 6–8 wks temp",
+      "startWeek": 24,
+      "endWeek": 26,
+      "track": "sequential",
+      "isMandatoryGate": false,
+      "description": "Clear any outstanding SLA conditions, obtain the permanent certificate, and display it at the premises. Temporary opening depends on permit issuance and applicable city approvals.",
+      "formToFillOut": {
+        "label": "SLA forms and notices",
+        "url": "https://sla.ny.gov/forms-quick-find/"
+      },
+      "whereToSubmit": {
+        "name": "NYS SLA Licensing Bureau",
+        "detail": "Respond using the instructions in your approval letter. Display the issued certificate at the premises.",
+        "url": "https://sla.ny.gov/"
+      },
+      "requiredDocuments": [
+        "Conditional approval letter, if issued",
+        "Outstanding approval items",
+        "Issued license certificate"
+      ],
+      "sources": [
+        {
+          "title": "Retail licensing guidance",
+          "url": "https://sla.ny.gov/what-you-need-know-become-licensed-retailer",
+          "publisher": "NYS SLA",
+          "retrievedVia": "Tavily"
+        }
+      ]
+    }
+  ]
+}

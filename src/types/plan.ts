@@ -1,0 +1,46 @@
+export interface IntakeProfile {
+  location: string
+  businessType: string
+  licenseType: string
+  applicationType: string
+  targetOpening: string
+  startMonth: string
+}
+export interface FormLink { label: string; url: string }
+export interface SubmitLocation { name: string; detail: string; url: string }
+export interface SourceCitation { title: string; url: string; publisher: string; retrievedVia: 'Tavily' }
+export type TimelineTrack = 'sequential' | 'parallel' | 'gate'
+export interface FastTrack {
+  startWeek: number
+  endWeek: number
+  label: string
+  milestoneLabel: string
+}
+export interface TimelineStep {
+  id: string
+  number: number
+  title: string
+  shortTitle?: string
+  turnaroundLabel: string
+  startWeek: number
+  endWeek: number
+  track: TimelineTrack
+  isMandatoryGate: boolean
+  description: string
+  formToFillOut: FormLink
+  whereToSubmit: SubmitLocation
+  requiredDocuments: string[]
+  sources: SourceCitation[]
+  fastTrack?: FastTrack
+}
+export interface PlanMetrics {
+  totalTimeline: string
+  fastTrackTimeline?: string
+}
+export interface PlanMilestone { week: number; label: string }
+export interface LiquorLicensePlan {
+  intake: IntakeProfile
+  metrics: PlanMetrics
+  steps: TimelineStep[]
+  permanentMilestone?: PlanMilestone
+}
