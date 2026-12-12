@@ -17,6 +17,15 @@ try {
   }
 
   assert.equal((await page.goto(baseURL))?.status(), 200)
+  assert.equal(await page.title(), 'Pour Decisions')
+  await page.getByRole('heading', { level: 1, name: 'Pour Decisions', exact: true }).waitFor()
+  await page.getByText('Your liquor license steps, in order, with the right forms', { exact: true }).waitFor()
+  const expectedBodies = ['City · NYC', 'Community Board', 'Community Board', 'State · NYS SLA', 'City · NYC', 'State · NYS SLA']
+  assert.deepEqual(await page.locator('.chart-row .body-badge').allTextContents(), expectedBodies)
+  assert.deepEqual(await page.locator('.step-card .body-badge').allTextContents(), expectedBodies)
+  assert.deepEqual(await page.getByRole('group', { name: 'Governing bodies' }).locator('.body-badge').allTextContents(),
+    ['State · NYS SLA', 'Community Board', 'City · NYC'])
+  assert.equal(await page.locator('.chart-scroll').evaluate(node => node.scrollWidth <= node.clientWidth), true)
   await checkOverflow()
   const card = page.locator('[data-step-id="notice"]')
   const bar = page.getByRole('button', { name: /^Step 2:/ })
@@ -45,11 +54,22 @@ try {
   await modal.getByRole('button', { name: 'Load Sample' }).click()
   assert.deepEqual(JSON.parse(await textarea.inputValue()), sample)
   const modified = structuredClone(sample)
+  delete modified.steps[0].body
+  await textarea.fill(JSON.stringify(modified))
+  await apply.click()
+  assert.match(await modal.getByRole('alert').innerText(), /steps\[0\]\.body must be/)
+  modified.steps[0].body = 'State - NYS SLA'
+  await textarea.fill(JSON.stringify(modified))
+  await apply.click()
+  assert.match(await modal.getByRole('alert').innerText(), /steps\[0\]\.body must be/)
+  modified.steps[0].body = 'State · NYS SLA'
   modified.steps[0].title = 'Updated entity paperwork'
   await textarea.fill(JSON.stringify(modified))
   await apply.click()
   await page.getByRole('heading', { name: 'Updated entity paperwork' }).waitFor()
   assert.equal(await modal.isVisible(), false)
+  assert.equal(await entity.locator('.body-badge').innerText(), 'State · NYS SLA')
+  assert.equal(await page.locator('.chart-row .body-badge').first().innerText(), 'State · NYS SLA')
 
   assert.equal((await page.reload())?.status(), 200)
   await page.getByRole('heading', { name: sample.steps[0].title }).waitFor()
@@ -60,7 +80,7 @@ try {
   await checkOverflow()
   assert.deepEqual(consoleErrors, [])
   assert.deepEqual(pageErrors, [])
-  console.log('HTTP 200, zero console or page errors, no desktop or mobile page overflow, linked selection and scrolling, valid and invalid JSON, sample reload, and screenshots verified.')
+  console.log('HTTP 200, zero console or page errors, no desktop or mobile page overflow, title and governing body badges verified, linked selection and scrolling, valid and invalid JSON, sample reload, and screenshots captured.')
 } finally {
   await browser.close()
 }

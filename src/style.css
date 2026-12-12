@@ -23,13 +23,14 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: 700; }
 .topbar-content { min-height: 68px; justify-content: space-between; gap: 14px; }
 .brand, .header-actions { gap: 12px; }
 .brand h1 { font-size: 23px; line-height: 1.15; }
+.brand p { color: var(--muted); font-size: 12px; margin-top: 2px; }
 .brand-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none; background: var(--rust); color: white; border-radius: 7px; font-size: 23px; line-height: 1; }
 .verification, .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 650; }
 .verification { background: #eef5ed; color: #2d603e; }
 .button { border: 1px solid #d9d5d0; background: #fff; border-radius: 7px; padding: 7px 12px; font-size: 12px; font-weight: 650; }
 .button:hover { background: #f5f1ec; }
 .button span { color: var(--rust); margin-right: 4px; }
-.intro { margin: 24px 0 12px; }
+.intro { margin: 14px 0 8px; }
 .eyebrow, .metric-label, .axis-name, .step-card h4 { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .105em; text-transform: uppercase; }
 .eyebrow { color: #9a3412; }
 .eyebrow span { margin: 0 5px; color: #a39285; }
@@ -54,18 +55,21 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: 700; }
 .dot { margin: 0 3px; color: var(--rust); }
 .legend { display: flex; flex-wrap: wrap; gap: 7px 13px; color: var(--muted); font-size: 11px; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
+.timeline-legends { display: grid; gap: 4px; justify-items: end; }
+.body-legend { display: flex; flex-wrap: wrap; gap: 5px; }
 .legend i { width: 12px; height: 8px; border-radius: 2px; }
 .sequential { background: var(--rust); color: white; }
 .gate { color: #78350f; border: 1px solid #dca859; background: repeating-linear-gradient(135deg, #fef3c7 0 5px, #f8d996 5px 7px); }
 .parallel { background: #b8dbbd; border: 1px solid #82b28c; }
 .temporary { background: #267447; }
 .chart-scroll { overflow-x: auto; padding: 2px 3px; margin-inline: -3px; }
-.chart { min-width: 740px; display: grid; grid-template-columns: 215px minmax(0, 1fr); overflow-wrap: anywhere; }
+.chart { min-width: 740px; display: grid; grid-template-columns: 320px minmax(0, 1fr); overflow-wrap: anywhere; }
 .chart-row { display: contents; }
 .chart-label, .axis, .track { border-bottom: 1px solid #eeece8; }
 .chart-label { display: flex; gap: 8px; align-items: center; padding: 4px 10px 4px 0; font-size: 12px; font-weight: 650; }
 .chart-label.axis-name { font-size: 10px; }
 .row-number { display: inline-grid; flex: none; place-items: center; width: 23px; height: 21px; border-radius: 4px; background: #f7f3ee; color: #8d4026; font-size: 10px; font-variant-numeric: tabular-nums; }
+.row-title { flex: 1; }
 .axis { position: relative; min-height: 24px; color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; }
 .axis span { position: absolute; top: 3px; }
 .axis .last-tick { transform: translateX(-100%); }
@@ -94,6 +98,10 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: 700; }
 .step-number:hover, .step-number[aria-pressed=true] { background: var(--rust); color: white; }
 .step-tags { display: flex; gap: 5px; flex-wrap: wrap; }
 .pill { padding: 2px 8px; }
+.body-badge { flex: none; white-space: nowrap; }
+.body-state { color: #354b83; background: #eaf0ff; }
+.body-community { color: #713c77; background: #f6eaf8; }
+.body-city { color: #166259; background: #e5f4f0; }
 .timing { background: #f4f2ef; color: #57534e; }
 .sage { color: var(--sage); background: #dcfce7; }
 .amber { color: var(--amber); background: #fef3c7; }
@@ -124,5 +132,5 @@ h1, h2, h3 { font-family: Georgia, serif; font-weight: 700; }
   .brand h1 { font-size: 20px; }
   .header-actions { flex-wrap: wrap; }
   .timeline { padding-inline: 12px; }
-  .chart { grid-template-columns: 160px minmax(0, 1fr); }
+  .timeline-legends { justify-items: start; }
 }

@@ -9,6 +9,8 @@ export interface IntakeProfile {
 export interface FormLink { label: string; url: string }
 export interface SubmitLocation { name: string; detail: string; url: string }
 export interface SourceCitation { title: string; url: string; publisher: string; retrievedVia: 'Tavily' }
+export const TIMELINE_BODIES = ['State · NYS SLA', 'Community Board', 'City · NYC'] as const
+export type TimelineBody = (typeof TIMELINE_BODIES)[number]
 export type TimelineTrack = 'sequential' | 'parallel' | 'gate'
 export interface FastTrack {
   startWeek: number
@@ -20,6 +22,7 @@ export interface TimelineStep {
   id: string
   number: number
   title: string
+  body: TimelineBody
   shortTitle?: string
   turnaroundLabel: string
   startWeek: number

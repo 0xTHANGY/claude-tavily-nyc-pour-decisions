@@ -2,11 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { samplePlan } from '../data/samplePlan'
 import { parsePlan } from '../data/validatePlan'
-import type { LiquorLicensePlan, TimelineStep } from '../types/plan'
+import { TIMELINE_BODIES } from '../types/plan'
+import type { LiquorLicensePlan, TimelineBody, TimelineStep } from '../types/plan'
 
 type Props = { plan: LiquorLicensePlan; onUpdatePlan?: (plan: LiquorLicensePlan) => void }
 
 const digits = (number: number) => String(number).padStart(2, '0')
+
+const bodyTone: Record<TimelineBody, string> = {
+  'State · NYS SLA': 'state',
+  'Community Board': 'community',
+  'City · NYC': 'city',
+}
+
+function BodyBadge({ body }: { body: TimelineBody }) {
+  return <span className={`pill body-badge body-${bodyTone[body]}`}>{body}</span>
+}
 
 function OfficialLink({ url, children, className }: { url: string; children: ReactNode; className?: string }) {
   return <a href={url} target="_blank" rel="noopener" className={className}>{children}<span aria-hidden="true"> ↗</span></a>
@@ -37,11 +48,16 @@ function Timeline({ plan, steps, selected, onSelect }: {
           <h2 id="timeline-heading">From paperwork to opening day</h2>
           <p>Application timeline <span className="dot">·</span> Starts {plan.intake.startMonth}</p>
         </div>
-        <div className="legend" aria-label="Timeline legend">
-          <span><i className="sequential" /> Sequential</span>
-          <span><i className="gate" /> Mandatory gate</span>
-          <span><i className="parallel" /> Parallel</span>
-          {showFast && <span><i className="temporary" /> Temp permit</span>}
+        <div className="timeline-legends">
+          <div className="legend" role="group" aria-label="Timeline legend">
+            <span><i className="sequential" /> Sequential</span>
+            <span><i className="gate" /> Mandatory gate</span>
+            <span><i className="parallel" /> Parallel</span>
+            {showFast && <span><i className="temporary" /> Temp permit</span>}
+          </div>
+          <div className="body-legend" role="group" aria-label="Governing bodies">
+            {TIMELINE_BODIES.map(body => <BodyBadge key={body} body={body} />)}
+          </div>
         </div>
       </div>
       <div className="chart-scroll" role="region" aria-label="Week-by-week timeline" tabIndex={0}>
@@ -52,7 +68,7 @@ function Timeline({ plan, steps, selected, onSelect }: {
           </div>
           {steps.map(step => (
             <div className="chart-row" key={step.id} data-selected={selected === step.id}>
-              <div className="chart-label"><span className="row-number">{digits(step.number)}</span><span>{step.shortTitle ?? step.title}</span></div>
+              <div className="chart-label"><span className="row-number">{digits(step.number)}</span><span className="row-title">{step.shortTitle ?? step.title}</span><BodyBadge body={step.body} /></div>
               <div className={`track ${step.fastTrack ? 'has-fast' : ''}`}>
                 <button
                   type="button"
@@ -97,6 +113,7 @@ function StepCard({ step, selected, onSelect, register }: {
         <button type="button" className="step-number" aria-pressed={selected} aria-label={`Highlight step ${step.number} on timeline`} onClick={onSelect}>{digits(step.number)}</button>
         <div>
           <div className="step-tags">
+            <BodyBadge body={step.body} />
             <span className="pill timing">{step.turnaroundLabel}</span>
             {step.track === 'parallel' && <span className="pill sage">Parallel</span>}
             {step.track === 'gate' && <span className="pill amber">{step.isMandatoryGate ? 'Mandatory gate' : 'Gate'}</span>}
@@ -174,7 +191,7 @@ export function ResultsTimelineView({ plan, onUpdatePlan }: Props) {
   return <>
     <header className="topbar">
       <div className="shell topbar-content">
-        <div className="brand"><span className="brand-icon" aria-hidden="true">▥</span><h1>NYC Liquor License Navigator</h1></div>
+        <div className="brand"><span className="brand-icon" aria-hidden="true">▥</span><div><h1>Pour Decisions</h1><p>Your liquor license steps, in order, with the right forms</p></div></div>
         <div className="header-actions">
           <span className="verification" title="Demo attribution. The bundled sample uses official agency sources."><span aria-hidden="true">✦</span> Verified via Claude + Tavily</span>
           <button type="button" ref={pasteButton} className="button" onClick={() => setEditing(true)}><span aria-hidden="true">{'{ }'}</span> Paste Agent JSON</button>

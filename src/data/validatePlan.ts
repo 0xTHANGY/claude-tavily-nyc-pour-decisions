@@ -1,3 +1,4 @@
+import { TIMELINE_BODIES } from '../types/plan'
 import type { LiquorLicensePlan } from '../types/plan'
 
 function fail(path: string, expected: string): never {
@@ -67,6 +68,8 @@ export function parsePlan(input: unknown): LiquorLicensePlan {
     if (numbers.has(number)) fail(`${path}.number`, 'unique')
     ids.add(id)
     numbers.add(number)
+    if (!TIMELINE_BODIES.some(body => body === step.body))
+      fail(`${path}.body`, TIMELINE_BODIES.map(body => JSON.stringify(body)).join(', '))
     if (step.shortTitle !== undefined) string(step.shortTitle, `${path}.shortTitle`)
     if (step.track !== 'sequential' && step.track !== 'parallel' && step.track !== 'gate')
       fail(`${path}.track`, 'sequential, parallel, or gate')

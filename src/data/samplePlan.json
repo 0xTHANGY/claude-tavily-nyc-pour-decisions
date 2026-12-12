@@ -19,6 +19,7 @@
     {
       "id": "entity",
       "number": 1,
+      "body": "City · NYC",
       "title": "Business Entity, EIN & Lease Readiness",
       "shortTitle": "Entity, EIN & lease",
       "turnaroundLabel": "1–2 wks",
@@ -59,6 +60,7 @@
     {
       "id": "notice",
       "number": 2,
+      "body": "Community Board",
       "title": "30-Day Municipal / Community Board Advance Notice",
       "shortTitle": "Community board notice",
       "turnaroundLabel": "Mandatory 30-day wait",
@@ -99,6 +101,7 @@
     {
       "id": "hearing",
       "number": 3,
+      "body": "Community Board",
       "title": "Community Board SLA Licensing Committee Hearing",
       "shortTitle": "CB3 licensing hearing",
       "turnaroundLabel": "3–4 wks",
@@ -133,6 +136,7 @@
     {
       "id": "application",
       "number": 4,
+      "body": "State · NYS SLA",
       "title": "NYS SLA Online Application & Temporary Retail Permit",
       "shortTitle": "SLA application & review",
       "turnaroundLabel": "Temp 2–4 wks · OP review 22–26 wks",
@@ -179,6 +183,7 @@
     {
       "id": "clearances",
       "number": 5,
+      "body": "City · NYC",
       "title": "NYC DOB Certificate of Occupancy & DOHMH/FDNY Clearances",
       "shortTitle": "NYC premises clearances",
       "turnaroundLabel": "2–6 wks",
@@ -225,6 +230,7 @@
     {
       "id": "issuance",
       "number": 6,
+      "body": "State · NYS SLA",
       "title": "Final NYS SLA Issuance & Premises Posting",
       "shortTitle": "Final issuance & posting",
       "turnaroundLabel": "24–28 wks total · 6–8 wks temp",
