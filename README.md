@@ -16,6 +16,10 @@ The timeline opens on the temporary permit when available. Use the agency filter
 
 ![Slide 1](docs/presentation/slides/slide-01.png)
 
+## Retrospective
+
+[Hackathon retrospective](docs/hackathon-retrospective.md)
+
 ## Local development and verification
 
 Run `npm run dev` for development and `npm run test:normalize` for the normalization tests. To verify the production build with Playwright Chromium, run `npm run build`, serve `dist`, then run the browser checks from a separate terminal.
